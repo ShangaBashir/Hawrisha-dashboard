@@ -35,12 +35,19 @@ function App() {
       }}
       onLogout={handleLogout}
       onViewProduct={(product) => {
-        console.log("View product on storefront", product);
-        window.open(`http://localhost:5173/`, '_blank');
+        const prodId = typeof product === 'object' ? product?.id : product;
+        if (prodId) {
+          window.open(`http://localhost:5173/?product=${prodId}`, '_blank');
+        } else {
+          window.open(`http://localhost:5173/`, '_blank');
+        }
       }}
       onViewStore={(storeId, storeName) => {
-        console.log("View store on storefront", storeId, storeName);
-        window.open(`http://localhost:5173/`, '_blank');
+        if (storeId) {
+          window.open(`http://localhost:5173/?store=${storeId}`, '_blank');
+        } else {
+          window.open(`http://localhost:5173/`, '_blank');
+        }
       }}
     />
   );
